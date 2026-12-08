@@ -25,7 +25,7 @@ if (form) {
     if (!form.reportValidity()) return;
     const data = new FormData(form);
     const subject = subjectFromLink || 'Sweden Plus enquiry';
-    const body = [`Name: ${data.get('name')}`, `Phone: ${data.get('phone')}`, `Email: ${data.get('email')}`, '', data.get('message')].join('\n');
+    const body = [`Name: ${data.get('name')}`, `Email: ${data.get('email')}`, '', data.get('message')].join('\n');
     const status = document.querySelector('#form-message');
     status.textContent = 'Opening your email app. Review the enquiry and send it there.';
     window.location.href = `mailto:regnbage@hotmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
